@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.17.0] - 2026-12-01
+
+### 🚀 Features
+
+- Update match status.
+
+### 🧪 Testing
+
+- Tested with WordPress 7.1.
+
 ## [0.16.0] - 2026-10-29
 
 ### 🚀 Features
