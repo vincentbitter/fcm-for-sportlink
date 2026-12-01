@@ -22,6 +22,7 @@ class FCMSL_Match
     public $competitie;
     public $klasse;
     public $poule;
+    public $status;
 
     public function date()
     {
@@ -46,5 +47,10 @@ class FCMSL_Match
     public function referee()
     {
         return new FCMSL_Referee($this->scheidsrechter, $this->scheidsrechters);
+    }
+
+    public function isCanceled()
+    {
+        return $this->status === 'Afgelast';
     }
 }

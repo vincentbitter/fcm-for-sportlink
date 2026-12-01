@@ -94,6 +94,8 @@ class FCMSL_Match_Result_Importer extends FCMSL_Importer
         $dirty = $this->update_metadata_if_needed($post->ID, $meta_data, '_fcmanager_match_goals_forFinal', $entity->matchGoalsForFinal()) || $dirty;
         $dirty = $this->update_metadata_if_needed($post->ID, $meta_data, '_fcmanager_match_goals_againstFinal', $entity->matchGoalsAgainstFinal()) || $dirty;
 
+        $dirty = $this->update_metadata_if_needed($post->ID, $meta_data, '_fcmanager_match_status', $entity->isCanceled() ? 'canceled' : 'played') || $dirty;
+
         return $dirty;
     }
 
@@ -132,7 +134,9 @@ class FCMSL_Match_Result_Importer extends FCMSL_Importer
                 '_fcmanager_match_goals_for' => $entity->matchGoalsFor(),
                 '_fcmanager_match_goals_against' => $entity->matchGoalsAgainst(),
                 '_fcmanager_match_goals_forFinal' => $entity->matchGoalsForFinal(),
-                '_fcmanager_match_goals_againstFinal' => $entity->matchGoalsAgainstFinal()
+                '_fcmanager_match_goals_againstFinal' => $entity->matchGoalsAgainstFinal(),
+
+                '_fcmanager_match_status' => $entity->isCanceled() ? 'canceled' : 'played'
             )
         );
         return wp_insert_post($post);

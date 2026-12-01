@@ -18,6 +18,7 @@ class FCMSL_Match_Result
     public $uitslag;
     public $uitslag_regulier;
     public $isAway;
+    public $status;
 
     public function date()
     {
@@ -64,5 +65,10 @@ class FCMSL_Match_Result
             return intval($matches[$this->isAway ? 1 : 2]);
         }
         return null;
+    }
+
+    public function isCanceled()
+    {
+        return $this->status === 'Afgelast';
     }
 }

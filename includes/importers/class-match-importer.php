@@ -127,6 +127,12 @@ class FCMSL_Match_Importer extends FCMSL_Importer
         $dirty = $this->update_metadata_if_needed($post->ID, $meta_data, '_fcmanager_match_away', $entity->isAway()) || $dirty;
         $dirty = $this->update_metadata_if_needed($post->ID, $meta_data, '_fcmanager_match_referee', $this->get_or_create_referee_id($entity->referee())) || $dirty;
 
+        if ($entity->isCanceled()) {
+            $dirty = $this->update_metadata_if_needed($post->ID, $meta_data, '_fcmanager_match_status', 'canceled') || $dirty;
+        } else if (!isset($meta_data['_fcmanager_match_status']) || ($meta_data['_fcmanager_match_status'][0] != 'started' && $meta_data['_fcmanager_match_status'][0] != 'played')) {
+            $dirty = $this->update_metadata_if_needed($post->ID, $meta_data, '_fcmanager_match_status', 'planned') || $dirty;
+        }
+
         return $dirty;
     }
 
@@ -155,6 +161,7 @@ class FCMSL_Match_Importer extends FCMSL_Importer
                 '_fcmanager_match_opponent' => $entity->opponent(),
                 '_fcmanager_match_away' => $entity->isAway(),
                 '_fcmanager_match_referee' => $referee_id,
+                '_fcmanager_match_status' => $entity->isCanceled() ? 'canceled' : 'planned'
             )
         );
         return wp_insert_post($post);
